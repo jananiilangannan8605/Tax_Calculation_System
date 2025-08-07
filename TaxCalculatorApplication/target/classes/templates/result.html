@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tax Result</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url('https://cdn.pixabay.com/photo/2016/03/31/19/56/taxes-1299823_1280.png');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: center;
+            color: #fff;
+        }
+
+        .result-container {
+            background-color: rgba(0, 0, 0, 0.7);
+            max-width: 500px;
+            margin: 100px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        h2 {
+            text-align: center;
+            color: #f9d342;
+        }
+
+        p {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        strong {
+            color: #f9d342;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #000;
+            background-color: #f9d342;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        a:hover {
+            background-color: #ffd700;
+        }
+    </style>
+</head>
+<body>
+    <div class="result-container">
+        <h2>Tax Result</h2>
+        <p><strong>Name:</strong> <span th:text="${user.name}"></span></p>
+        <p><strong>Category:</strong> <span th:text="${user.category}"></span></p>
+        <p><strong>Annual Income:</strong> ₹<span th:text="${user.income}"></span></p>
+        <p><strong>Tax Rate:</strong> <span th:text="${result.taxRate * 100}"></span>%</p>
+        <p><strong>Tax Amount:</strong> ₹<span th:text="${result.taxAmount}"></span></p>
+        <br>
+        <div style="text-align: center;">
+            <a href="/">Back</a>
+        </div>
+    </div>
+</body>
+</html>
